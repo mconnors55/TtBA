@@ -61,6 +61,10 @@ class Attacker():
         v2 = cos_sim * v_norm * v_unit + (1 - cos_sim ** 2) ** 0.5 * v_norm * perpendicular_unit
         return v2
 
+    # This function operates on the current vector and finds the tangent vector.
+    # This tangent vector acts as the upper bound for the binary search, and is also the 
+    # vector multiplied by the weight parameter k_bridge to find the final perturbation
+    # direction
     def tangent_vector_approximation(self, boundary_v, q_max):
         adv_label = self.model.predict_label(self.x0 + boundary_v).item()
         boundary_v_l2 = torch.norm(boundary_v).item()
@@ -94,6 +98,8 @@ class Attacker():
         mean_z = sum(z) / q_max
         return normal_v, mean_z
 
+    # This function gives an approximation for the direction of the gradient
+    # at the decision boundary
     def normal_vector_approximation(self, boundary_x, q_max):
         x0 = self.x0
         random_noises = None
@@ -154,6 +160,10 @@ class Attacker():
         #attempt_unit_x
         return attempt_v
 
+    # This function is the main attack.  It performs the binary search to find the
+    # d_i bridge vector, which is located between the original perturbation vector and
+    # its unit vector, then applies the k_bridge scaling parameter, in this case 2/3, 
+    # which finds the new perturbation direction
     def TtBA(self, normal_v, boundary_x, boundary_vl2):
         basic_l2 = [0, copy.deepcopy(boundary_vl2[1].item())]
         GOLD = (5 ** 0.5 - 1) / 2
@@ -185,7 +195,8 @@ class Attacker():
         sim_cos = DataTools.cosine_similarity(best_boundary_x - self.x0, boundary_x - self.x0)
         return best_boundary_x, real_L2s, (num_q + q_bin), k, L
 
-
+    # This function runs the TtBA function on a loop, repeatedly estimating the current
+    # adversarial example, then computing the new perturbation direction
     def attack(self):
         if self.tar_img != None:
             x_random, query_random = self.tar_img.clone(), 0
@@ -286,6 +297,8 @@ class Attacker():
             sys.stdout.flush()
         return perturbed, num_calls
 
+    # This function performs the binary search for the intermediate vector between
+    # the original perturbation vector and its unit
     def bin_search_fast(self, adv_x, tol):
         out_adv_x = adv_x.clone()
         num_calls = 1
