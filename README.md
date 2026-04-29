@@ -12,14 +12,25 @@ TtBA is a methodology designed for black-box adversarial attacks. This README pr
 - **Libraries**:
   - PyTorch 2.3.0
   - Torchvision 0.18.0
+  - matplotlib 
+  - numpy
+  - pandas
+  - torch
+  - foolbox
+  - pillow
+  - scipy
+  - line_profiler
+  - timm
+  - transformers
+
 
 ## Installation
 
 1. **Install Python**: Ensure you have Python 3.11.5 installed. If not, download it from the official [Python website](https://www.python.org/downloads/release/python-3115/).
 
-2. **Install Libraries**: Install the required Python libraries using the following command:
+2. **Install Libraries**: Install the required Python libraries from the attached requirements.txt using the following command:
    ```bash
-   pip install torch==2.3.0 torchvision==0.18.0
+   pip install -r requirements.txt
    ```
 
 ## Models
